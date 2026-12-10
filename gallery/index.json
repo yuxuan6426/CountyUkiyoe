@@ -3437,7 +3437,16 @@
         "摸鱼早退",
         "拒绝应酬"
       ],
-      "variants": [],
+      "variants": [
+        {
+          "gender": "female",
+          "image": "variants/female.jpg"
+        },
+        {
+          "gender": "male",
+          "image": "variants/male.jpg"
+        }
+      ],
       "sources": [
         {
           "index": 104,
@@ -3812,7 +3821,16 @@
         "百岁山装冰露",
         "十八手迈腾"
       ],
-      "variants": [],
+      "variants": [
+        {
+          "gender": "female",
+          "image": "variants/female.jpg"
+        },
+        {
+          "gender": "male",
+          "image": "variants/male.jpg"
+        }
+      ],
       "sources": [
         {
           "index": 4,
@@ -4848,7 +4866,16 @@
         "安排背锅",
         "流程卡人"
       ],
-      "variants": [],
+      "variants": [
+        {
+          "gender": "female",
+          "image": "variants/female.jpg"
+        },
+        {
+          "gender": "male",
+          "image": "variants/male.jpg"
+        }
+      ],
       "sources": [
         {
           "index": 13,
@@ -6068,7 +6095,16 @@
         "漏海绵雅迪",
         "二十万购车"
       ],
-      "variants": [],
+      "variants": [
+        {
+          "gender": "female",
+          "image": "variants/female.jpg"
+        },
+        {
+          "gender": "male",
+          "image": "variants/male.jpg"
+        }
+      ],
       "sources": [
         {
           "index": 27,
@@ -12420,7 +12456,16 @@
       "face_design": "原创《县城浮世绘》中国县城东亚面貌虚构角色，原创虚构造像名人。叙事现实主义数字绘画、轻水粉纸感、暖光青灰影；3:4竖幅半身，手脸自然，普通人非模特。无文字数字商标边框水印。原文未明示的年龄五官衣饰场景皆为艺术想象；群像只选一名代表。有实力的熟人仅装阔方案中的潜在目标，性别年龄职业及真实投资都未知。虚构50岁成年女性代表，宽鹅蛋脸、灰淡平眉、小单眼皮、宽圆鼻、厚唇、右眉小痣、黑灰发自然低盘髻、普通微胖。墨绿色亚麻外套配米白T，在2026县城新式商务休息区单手拿素色陶杯，另一手扶桌边纯色文件袋，神态专注。米色几何墙面亮窗，无按摩场面、投资金钱、骗局已发生、权力徽标或商标文字。",
       "blurb": "酒桌上被挑中的实力熟人，散场",
       "tags": [],
-      "variants": [],
+      "variants": [
+        {
+          "gender": "female",
+          "image": "variants/female.jpg"
+        },
+        {
+          "gender": "male",
+          "image": "variants/male.jpg"
+        }
+      ],
       "sources": [
         {
           "index": 189,
@@ -14615,7 +14660,16 @@
         "大事梭哈",
         "砍价舒适区"
       ],
-      "variants": [],
+      "variants": [
+        {
+          "gender": "female",
+          "image": "variants/female.jpg"
+        },
+        {
+          "gender": "male",
+          "image": "variants/male.jpg"
+        }
+      ],
       "sources": [
         {
           "index": 206,
@@ -15986,7 +16040,16 @@
       "face_design": "原创中国县城成年东亚面貌虚构角色，原创虚构造像名人；现实主义水粉数字绘画、暖光青灰影、3:4半身、普通人非模特、手脸自然。无文字数字商标徽章水印边框。五官年龄衣饰场景皆艺术想象非史实。2026新净小城背景，不要破墙古木窗怀旧滤镜。酒局熟人只是装阔话术文的潜在观众，本图匿名46岁男性代表，不画投资和被骗人事实。圆方脸、平浓眉、小内双、宽短鼻、薄上厚下唇、下巴淡痣、短黑发微白鬓、偏壮。深酒红针织衫，在现代普通饭馆圆桌旁双手扶一只无标白瓷茶壶，神态专注。背景清水杯素盘，无酒标豪车金额、按摩或实际诈骗。",
       "blurb": "被一句顺口酒暗示，就",
       "tags": [],
-      "variants": [],
+      "variants": [
+        {
+          "gender": "female",
+          "image": "variants/female.jpg"
+        },
+        {
+          "gender": "male",
+          "image": "variants/male.jpg"
+        }
+      ],
       "sources": [
         {
           "index": 189,
