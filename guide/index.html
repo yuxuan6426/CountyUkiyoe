@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>县城浮世绘 · 街角人物导览</title>
+<meta name="description" content="理发师说，上一位把头发剪坏了。那个人是谁？从小店里的一句闲话出发，翻读 427 张人物卡，循着同一篇作品，看看还有谁在场。">
+<link rel="stylesheet" href="styles.css">
+<script src="course.js" defer></script>
+<script src="entries.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
+<header class="mast"><nav class="shell">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 30h28M5 30V14h24v16M3 14l5-9h18l5 9M10 30V19h6v11m5-11h4v5h-4z" stroke="currentColor" stroke-width="2"/><path d="M4 14h26M9 5l-2 9m8-9-1 9m6-9 1 9m4-9 2 9" stroke="var(--accent)" stroke-width="2"/></svg><span>县城浮世绘</span></a>
+<div class="links"><a href="#walk"><span lang="zh-CN" class="zh">读故事</span><span lang="en" class="en">Walks</span></a><a href="#people"><span lang="zh-CN" class="zh">按人找</span><span lang="en" class="en">Cards</span></a><a href="#trail"><span lang="zh-CN" class="zh">循出处</span><span lang="en" class="en">Sources</span></a><a href="#find"><span lang="zh-CN" class="zh">给 AI</span><span lang="en" class="en">For agents</span></a></div>
+<div class="switches"><a href="https://github.com/yuxuan6426/CountyUkiyoe" aria-label="GitHub">GitHub ↗</a>
+<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
+<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
+</nav></header>
+<main id="story">
+<section id="walk" class="shell">
+ <div class="walk-text">
+   <div class="folio"><i aria-hidden="true">图<br>鉴</i><span><span lang="zh-CN" class="zh">县城浮世绘　人物图鉴</span><span lang="en" class="en">CountyUkiyoe · Character gallery</span><small><span lang="zh-CN" class="zh">427 张人物卡　·　263 篇作品</span><span lang="en" class="en">427 illustrated cards · 263 works</span></small></span></div>
+   <div aria-live="polite"><h1 id="walk-title"></h1><p id="walk-copy" class="lede"></p></div>
+   <div class="actions"><a href="#trail" class="cta primary" id="follow"></a><a class="gallery" href="../site/index.html"><span lang="zh-CN" class="zh">翻开全本图鉴 ↗</span><span lang="en" class="en">Full gallery in Chinese ↗</span></a></div>
+   <div class="routes" data-label="换一条阅读路线|Choose a reading route" role="group">
+    <button data-walk="barber"><b>01</b><span lang="zh-CN" class="zh">理发店</span><span lang="en" class="en">Barbers</span></button>
+    <button data-walk="stall"><b>02</b><span lang="zh-CN" class="zh">步行街</span><span lang="en" class="en">Shopkeepers</span></button>
+    <button data-walk="names"><b>03</b><span lang="zh-CN" class="zh">同名人</span><span lang="en" class="en">Namesakes</span></button>
+   </div>
+ </div>
+ <div class="exhibit">
+   <div id="twins"></div>
+   <p class="colophon"><a href="https://github.com/yuxuan6426/CountyUkiyoe">县城浮世绘人物图鉴 · yuxuan6426</a>　<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p>
+ </div>
+</section>
+<div class="inventory">
+ <div class="shell">
+   <div class="line"><span><span lang="zh-CN" class="zh">街角人物索引</span><span lang="en" class="en">The street directory</span></span><span><span lang="zh-CN" class="zh">按图鉴分类</span><span lang="en" class="en">Gallery categories</span></span></div>
+   <div class="stacks">
+    <button data-type="县城原型">348 <span><span lang="zh-CN" class="zh">县城原型</span><span lang="en" class="en">Archetypes</span></span> ↘</button>
+    <button data-type="具名人物">52 <span><span lang="zh-CN" class="zh">具名人物</span><span lang="en" class="en">Named characters</span></span> ↘</button>
+    <button data-type="亲友熟人">27 <span><span lang="zh-CN" class="zh">亲友熟人</span><span lang="en" class="en">Family and friends</span></span> ↘</button>
+   </div>
+ </div>
+</div>
+<section id="people" class="shell breath">
+ <div class="end-title">
+  <div><div class="eyebrow"><span lang="zh-CN" class="zh">人名簿　/　427</span><span lang="en" class="en">Directory　/　427</span></div><h2><span lang="zh-CN" class="zh">记得一句话，就能找人</span><span lang="en" class="en">Find a face from a phrase</span></h2></div>
+  <p><span lang="zh-CN" class="zh">想不起人物全名？试试“上一个给你剪头的人”。也可以输入编号、标签或英文代号。点名字看原卡和同篇人物。</span><span lang="en" class="en">Try “previous-barber” or a card number. Chinese names, aliases and tags work too. Pick a name for the original card and other characters linked to the same work.</span></p>
+ </div>
+ <div class="catalog">
+   <div class="finder">
+    <div class="line"><label for="query"><span lang="zh-CN" class="zh">查找人物</span><span lang="en" class="en">Find a card</span></label><output for="query" id="matches" aria-live="polite"></output></div>
+    <input type="search" autocomplete="off" spellcheck="false" id="query">
+    <div class="filters"><select id="category" data-label="按类型筛选|Filter by type"></select><label><input type="checkbox" id="whole"> <span lang="zh-CN" class="zh">全名一致</span><span lang="en" class="en">Exact name</span></label><button class="textlink" id="reset-list"><span lang="zh-CN" class="zh">清除</span><span lang="en" class="en">Reset</span></button></div>
+    <div id="names"></div>
+    <div class="paging"><button id="prev">← <span lang="zh-CN" class="zh">上一页</span><span lang="en" class="en">Back</span></button><span id="range"></span><button id="next"><span lang="zh-CN" class="zh">下一页</span><span lang="en" class="en">Next</span> →</button></div>
+   </div>
+   <section id="trail" tabindex="-1">
+    <div class="pinned">
+     <figure><a id="portrait"></a></figure>
+     <div class="profile">
+      <span class="eyebrow" id="card-type"></span><h3 id="card-name"></h3>
+      <p id="labels"></p>
+      <p class="counts" id="counts"></p>
+      <div class="actions"><a id="original" class="cta primary"></a><a id="read-text"></a></div>
+     </div>
+    </div>
+    <div class="connections">
+     <div class="line"><label for="work-id"><span lang="zh-CN" class="zh">这张卡的直接出处</span><span lang="en" class="en">Works on this card</span></label><select id="work-id"></select><a id="external" target="_blank" rel="noopener noreferrer"><span lang="zh-CN" class="zh">查看抖音原作 ↗</span><span lang="en" class="en">Open Douyin ↗</span></a></div>
+     <h4 id="related" aria-live="polite"></h4><div id="nearby"></div>
+     <p><span lang="zh-CN" class="zh">点名字换到另一张卡。共同出处只表示两张卡都收录了这篇作品。</span><span lang="en" class="en">Choose a name to switch cards. The shared citation alone tells us nothing about how the characters know one another.</span></p>
+     <div class="line"><button class="textlink" id="share"><span lang="zh-CN" class="zh">复制当前阅读位置</span><span lang="en" class="en">Copy this reading link</span></button><a href="#people"><span lang="zh-CN" class="zh">回到人名簿 ↑</span><span lang="en" class="en">Back to list ↑</span></a></div>
+    </div>
+   </section>
+ </div>
+</section>
+<section class="backstory tint breath">
+ <div class="shell split">
+  <div><div class="eyebrow"><span lang="zh-CN" class="zh">出处小注　/　1122</span><span lang="en" class="en">Reading a reference　/　1122</span></div>
+   <h2><span lang="zh-CN" class="zh">1 篇作品，17 条说明</span><span lang="en" class="en">One work, 17 notes</span></h2>
+   <p class="lede"><span lang="zh-CN" class="zh">翻开县城理发师的卡，直接出处只有第 260 篇。再读档案，里面还列了帮助理解这个行当的背景资料。</span><span lang="en" class="en">The barber’s card points to work 260. Open the dossier and you’ll also find background on the trade.</span></p>
+   <p><span lang="zh-CN" class="zh">共有 114 张卡的两份清单存在差异。找同篇人物时用图鉴索引，考察一句话的来历时，再核对档案中的资料说明。</span><span lang="en" class="en">On 114 cards the lists differ. Use the index to follow a work across cards, then check the dossier for the context behind a line.</span></p>
+   <div class="actions"><a id="look-barber" href="#trail"><span lang="zh-CN" class="zh">查看 1122 的出处 ↑</span><span lang="en" class="en">Inspect 1122 ↑</span></a><button data-task="sources" class="textlink"><span lang="zh-CN" class="zh">核对两份清单 ↓</span><span lang="en" class="en">Compare the lists ↓</span></button></div>
+  </div>
+  <div class="slip">
+   <h3><span lang="zh-CN" class="zh">把这张卡分享给朋友</span><span lang="en" class="en">Pass a card to a friend</span></h3>
+   <p><span lang="zh-CN" class="zh">署名随所选人物变化。可再授权的原创图文只限署名后原样、非商业分享。抖音原作等第三方内容由各自权利人保留权利。</span><span lang="en" class="en">The credit follows the selected card. For eligible original art and text, credit the author and share unchanged for noncommercial use. Third parties retain their own rights.</span></p>
+   <div id="credit" lang="zh-CN"></div>
+   <div class="actions"><button id="copy-credit" class="cta primary"><span lang="zh-CN" class="zh">复制完整署名</span><span lang="en" class="en">Copy full credit</span></button><a href="../ASSET-LICENSE.md"><span lang="zh-CN" class="zh">图文许可 ↗</span><span lang="en" class="en">Asset terms ↗</span></a></div>
+  </div>
+ </div>
+</section>
+<section class="offline shell breath">
+ <div><div class="eyebrow"><span lang="zh-CN" class="zh">离线使用</span><span lang="en" class="en">Offline lookup</span></div><h2><span lang="zh-CN" class="zh">在本地翻查这张卡</span><span lang="en" class="en">Look up this card offline</span></h2>
+ <p class="lede"><span lang="zh-CN" class="zh">下载仓库后，在根目录用 Python 3.13 运行。人物、作品与署名可以分别取回，查一个编号也不用读完整部图鉴。</span><span lang="en" class="en">In a local checkout, run these commands with Python 3.13 at the project root. Retrieve one record, a work’s cast or just the citation.</span></p>
+ <a download="characters.json" href="../characters.json"><span lang="zh-CN" class="zh">下载人物索引 JSON</span><span lang="en" class="en">Public card index · JSON</span></a>　<a href="../agent-guide.md"><span lang="zh-CN" class="zh">字段说明</span><span lang="en" class="en">Field guide</span></a></div>
+ <div id="commands"></div>
+</section>
+
+<section id="find" class="lab shell">
+<div class="end-title">
+<div><span class="eyebrow"><span lang="zh-CN" class="zh">带走这个例子</span><span lang="en" class="en">Take it with you</span></span>
+<h2 id="heading"></h2></div><p id="introSearch"></p>
+</div>
+<div class="workspace">
+ <div class="sources">
+  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找任务</span><span lang="en" class="en">Find a task</span></label><output id="hits" aria-live="polite"></output></div>
+  <input id="lookup" type="search" autocomplete="off" spellcheck="false">
+  <div id="items"></div>
+ </div>
+ <div class="details">
+  <div id="selection" aria-live="polite"></div>
+  <div class="methods" id="methods"></div>
+  <p id="note"></p>
+  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
+  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
+    <p id="prompt"></p>
+    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
+    <code id="example"></code>
+  </details>
+  <span id="confirmation" role="status"></span>
+ </div>
+</div>
+</section>
+<section class="references shell" id="use">
+  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
+  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
+  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
+</section>
+</main>
+<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/CountyUkiyoe">README</a></p></noscript>
+</body></html>

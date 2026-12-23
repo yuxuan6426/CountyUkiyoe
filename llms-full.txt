@@ -1,0 +1,63 @@
+# CountyUkiyoe
+
+> A barber blames the previous haircut. Who was behind the scissors last time? Start with a remark in a small shop and follow shared references through 427 illustrated character cards.
+
+- [Repository](https://github.com/yuxuan6426/CountyUkiyoe)
+- [中英文任务指南](https://yuxuan6426.github.io/CountyUkiyoe/guide/)
+- [English guide](https://yuxuan6426.github.io/CountyUkiyoe/guide/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/CountyUkiyoe/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/CountyUkiyoe/agent.json)
+- [Extended context](https://yuxuan6426.github.io/CountyUkiyoe/llms-full.txt)
+
+理发师说，上一位把头发剪坏了。那个人是谁？从小店里的一句闲话出发，翻读 427 张人物卡，循着同一篇作品，看看还有谁在场。
+
+Python 3.10+ · python tools/reuse.py list · python tools/reuse.py show chairs
+只读公开档案，保留原编号与署名。不要识别真人、改编图文或自动访问来源平台。 Read only the public records. Preserve IDs and credits. Do not identify real people, adapt art or text, or fetch external platforms.
+
+## chairs · 上一位理发师出现在哪一篇？ / Where does the previous barber appear?
+
+[gallery/characters/0414-previous-barber/dossier.md](https://github.com/yuxuan6426/CountyUkiyoe/blob/main/gallery/characters/0414-previous-barber/dossier.md#L1)
+python tools/reuse.py show chairs
+从人物编号查到原始档案与完整造像。 Use the card number to locate the original dossier and portraits.
+0414 对应上一位理发师，直接出处只有 260。故事里的转述不足以补出独立生平。 0414 is the previous barber. Work 260 is the sole direct source. Reported speech does not provide a biography.
+
+## work · 从作品 260 找到同篇的五张卡 / Find the five cards indexed under work 260
+
+[tools/characters.py](https://github.com/yuxuan6426/CountyUkiyoe/blob/main/tools/characters.py#L132)
+python tools/reuse.py show work
+用图鉴索引列出的作品编号反查，不把背景引用当作出场。 Look up the work number in the public index, separately from background citations.
+0005、0414、0866、1122、2675 共同列出作品 260。 0005, 0414, 0866, 1122 and 2675 cite work 260 in the index.
+
+## names · 两个陆国富该怎么区分？ / How do you tell two namesakes apart?
+
+[tools/characters.py](https://github.com/yuxuan6426/CountyUkiyoe/blob/main/tools/characters.py#L127)
+python tools/reuse.py show names
+宽泛搜索返回三张相关卡，精确匹配保留两个同名条目。 A general search finds three candidates. Matching the complete name returns two.
+0005 收录 31 篇，2978 收录 1 篇。两者分开引用。 0005 lists 31 works. 2978 lists one. Cite the cards separately.
+
+## sources · 一篇直接出处，为什么有 17 条说明？ / Why does one work have 17 reference notes?
+
+[tools/characters.py](https://github.com/yuxuan6426/CountyUkiyoe/blob/main/tools/characters.py#L148)
+python tools/reuse.py show sources
+让 Agent 按需返回主索引和档案引用的两份列表。 Ask an agent for two separate lists of source records.
+图鉴直接列出 1 篇。档案有 17 条资料说明，不能作为 17 次出场。 One direct work and 17 coverage notes. The notes do not establish 17 appearances.
+
+## credit · 分享烤冷面摊主的原卡，怎样署名？ / How do I credit the noodle vendor’s card?
+
+[ASSET-LICENSE.md](https://github.com/yuxuan6426/CountyUkiyoe/blob/main/ASSET-LICENSE.md#L7)
+python tools/reuse.py show credit
+复制原卡、作者、项目和内容许可的链接。 Collect the original card, attribution, project and content license.
+图文须署名、非商业、原样分享。程序代码适用 AGPL-3.0-only。第三方作品另有权利人。 Keep eligible art credited, noncommercial and unchanged. Code uses AGPL-3.0-only. Third-party rights remain separate.
+
+## validate · 怎样核对所有编号和档案？ / How do I check every ID and dossier?
+
+[tests/test_characters.py](https://github.com/yuxuan6426/CountyUkiyoe/blob/main/tests/test_characters.py#L37)
+python tools/reuse.py show validate
+检查所有原卡、图文文件与资料层级，并在两个部署目录分别生成清单。 Check card IDs, source files and reference scopes before verifying each build manifest.
+427 张卡、931 张图、263 篇索引作品和 1,031 条直接关联。发布目录另按 release.sha256 校验。 427 cards, 931 images, 263 indexed works and 1,031 direct associations. Verify the release directory with release.sha256.
+
+人物卡记录虚构叙事和复合群像。图鉴的直接出处与档案里的背景资料分别列出，关联来自作品索引。 Cards describe fictional characters and composites. The work index supplies direct references. The dossier can also discuss background material.
+
+共同出处不能证明两人认识。肖像属于艺术设定，请勿据此识别真人或传播现实指认。 Sharing a reference does not establish a relationship. The art is fictional. Do not identify people from it.
+
+县城浮世绘人物图鉴 · yuxuan6426　原创授权图文 CC BY-NC-ND 4.0　代码 AGPL-3.0-only CountyUkiyoe · yuxuan6426　Eligible art and text CC BY-NC-ND 4.0　Code AGPL-3.0-only
