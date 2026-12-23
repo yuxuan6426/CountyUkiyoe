@@ -6,15 +6,55 @@ const bySlug = new Map(cards.map(c=>[c.slug,c]));
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 let limit = 24, onlySaved = false;
-let saved = new Set();
-try {
-  const values = JSON.parse(localStorage.getItem('county-saved-v2') || '[]');
-  if (Array.isArray(values)) saved = new Set(values.filter(slug => bySlug.has(slug)));
-} catch {}
-const savedBtn = $('#savedBtn');
-const persist=()=>{ try{localStorage.setItem('county-saved-v2',JSON.stringify([...saved]));}catch(e){}
+const favoriteKey='county-saved-v2';
+const savedBtn=$('#savedBtn');
+let saved=new Set(), memoryOnly=false;
+function latestSaved(){
+  if(memoryOnly)return saved;
+  try{return CountyReader.parseFavorites(localStorage.getItem(favoriteKey),bySlug)}
+  catch{memoryOnly=true;return saved}
+}
+function showSaved(){
   $('#savedCount').textContent=saved.size;
-  savedBtn.setAttribute('aria-label',`查看我的收藏，当前 ${saved.size} 人`); };
+  savedBtn.setAttribute('aria-label',`查看我的收藏，当前 ${saved.size} 人`);
+  $('#savedNotice').hidden=!memoryOnly;
+}
+function refreshFavorites(){
+  showSaved();
+  if(onlySaved){render();return}
+  for(const button of document.querySelectorAll('[data-save]')){
+    const slug=button.dataset.save, on=saved.has(slug);
+    button.textContent=on?'★':'☆';
+    button.setAttribute('aria-pressed',String(on));
+    button.setAttribute('aria-label',(on?'取消收藏':'收藏')+bySlug.get(slug).name);
+  }
+}
+function toggleFavorite(slug){
+  if(!bySlug.has(slug))return;
+  let started=false;
+  function change(){
+    started=true;
+    saved=CountyReader.flip(latestSaved(),slug);
+    if(!memoryOnly){
+      try{localStorage.setItem(favoriteKey,JSON.stringify([...saved]))}
+      catch{memoryOnly=true}
+    }
+    refreshFavorites();
+  }
+  // Serialize read + change + write where the browser supports Web Locks.
+  if(navigator.locks && !memoryOnly){
+    navigator.locks.request(favoriteKey,change).catch(error=>{
+      if(!started)change();
+      else console.error(error);
+    });
+  }else change();
+}
+window.addEventListener('storage',event=>{
+  if((event.key===null || event.key===favoriteKey) && !memoryOnly){
+    saved=latestSaved();refreshFavorites();
+  }
+});
+saved=latestSaved();
 
 function art(c){return c.image?`<img src="${esc(c.image)}" alt="${esc(c.name)}的原创虚构人物插画" loading="lazy" width="768" height="1024">`:`<div class="pending"><strong>形象待绘制</strong><small>人物档案已编号</small></div>`}
 
@@ -27,7 +67,7 @@ function renderMarkdown(text){
 
 function filtered(){
   const q=$('#search').value.trim().toLocaleLowerCase(),cat=$('#category').value,view=$('#view').value;
-  let a=cards.filter(c=>(!onlySaved||saved.has(c.slug))&&(!cat||c.category===cat)&&(!q||[c.name,...c.aliases,c.summary].join(' ').toLocaleLowerCase().includes(q))&&(view==='all'||view==='illustrated'&&c.image||view==='pending'&&!c.image||view==='validated'&&c.validated));
+  let a=cards.filter(c=>(!onlySaved||saved.has(c.slug))&&(!cat||c.category===cat)&&CountyReader.matches(c,q)&&(view==='all'||view==='illustrated'&&c.image||view==='pending'&&!c.image||view==='validated'&&c.validated));
   const s=$('#sort').value;
   if(s==='sources')a.sort((x,y)=>y.sources.length-x.sources.length);
   else if(s==='name')a.sort((x,y)=>x.name.localeCompare(y.name,'zh'));
@@ -100,7 +140,7 @@ let detailReturnFocus=null;
 function openDetail(slug){
   const c=bySlug.get(slug); if(!c)return; const d=c.dossier||{};
   const story = c.story || c.summary || '';
-  const links=`<button class="md-open" data-md="${esc(c.slug)}">📖 阅读档案全文</button><a href="${esc(c.json_path)}" target="_blank" rel="noopener">人物 JSON ↗</a>`;
+  const links=`<button class="md-open" data-md="${esc(c.slug)}">📖 阅读档案全文</button><a href="${esc(c.json_path)}" target="_blank" rel="noopener">人物 JSON ↗</a><a href="character.html?card=${esc(c.slug)}" target="_blank" rel="noopener">单卡链接 ↗</a>`;
   $('#detailBody').innerHTML=`<div class="detail-grid">
     <aside class="detail-visual">${art(c)}<div class="stamp">NO. ${String(c.id).padStart(4,'0')} / ${esc(c.category)}</div><p class="slug-line">${esc(c.slug)}</p><p>${esc(c.art_note)}</p>${variantBlock(c)}</aside>
     <section class="detail-text">
@@ -125,7 +165,7 @@ function openDetail(slug){
         ${group('后续研究线索',d.gaps,c)}
         ${group('创作构想',d.creative_expansions,c)}
       </details>
-      <details><summary>作品出处 <span class="tag">${c.sources.length}</span></summary><div class="source-list">${c.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">作品 ${esc(s.index)} ↗</a>`).join('')}</div>${group('作品与档案的关联',d.source_coverage,c)}</details>
+      <details><summary>索引列出的作品 <span class="tag">${c.sources.length}</span></summary><div class="source-list">${c.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">作品 ${esc(s.index)} ↗</a>`).join('')}</div>${group('档案引用的资料',d.source_coverage,c,false,'这里还可能包含背景材料，与人物索引的范围不同。请逐条查看记录的用途。')}</details>
       <details><summary>造像与艺术设定</summary><p>${esc(c.art_note)}</p><p>${esc(c.face_design)}</p></details>
     </section></div>`;
   $('#detailBody .story-content').replaceChildren(renderMarkdown(story).content);
@@ -133,20 +173,26 @@ function openDetail(slug){
   $('#detail').showModal(); $('#detail').scrollTop=0; document.body.style.overflow='hidden';
 }
 
+const beginDossier=CountyReader.latestRequest();
 async function openMd(slug){
+  const isCurrent=beginDossier();
   const c=bySlug.get(slug); if(!c)return;
   $('#mdTitle').textContent=`${c.name} · 档案全文`;
   $('#mdRaw').href=c.md_path;
   $('#mdBody').innerHTML='<p class="loading">正在载入档案…</p>';
-  $('#mdView').showModal(); document.body.style.overflow='hidden';
+  if(!$('#mdView').open)$('#mdView').showModal();
+  $('#mdView').scrollTop=0; document.body.style.overflow='hidden';
   try{
     const r=await fetch(c.md_path);
     if(!r.ok)throw new Error('HTTP '+r.status);
-    const content=renderMarkdown(await r.text()).content;
+    const text=await r.text();
+    if(!isCurrent() || !$('#mdView').open)return;
+    const content=renderMarkdown(text).content;
     // md 内 h1 与 #mdTitle 语义撞层，统一降级为 h2
     content.querySelectorAll('h1').forEach(h=>{const h2=document.createElement('h2');h2.append(...h.childNodes);h.replaceWith(h2);});
     $('#mdBody').replaceChildren(content);
   }catch(e){
+    if(!isCurrent() || !$('#mdView').open)return;
     $('#mdBody').innerHTML=`<p class="loading">请选择重试，或 <a href="${esc(c.md_path)}" target="_blank" rel="noopener">打开 Markdown ↗</a>。</p><p class="loading"><button id="mdRetry" type="button">重试载入全文</button></p>`;
     const b=$('#mdRetry'); if(b)b.addEventListener('click',()=>openMd(slug));
   }
@@ -155,18 +201,7 @@ async function openMd(slug){
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-open],[data-save],[data-md]');
   if(!t)return;
-  if(t.dataset.save){
-    const s=t.dataset.save, wasOn=saved.has(s);
-    if(wasOn)saved.delete(s); else saved.add(s);
-    persist();
-    // 收藏视图下取消收藏：卡片应离开列表，重渲可接受；其余场景就地更新，不整格重建
-    if(onlySaved&&wasOn){render();return;}
-    const on=saved.has(s), c=bySlug.get(s);
-    t.textContent=on?'★':'☆';
-    t.setAttribute('aria-pressed',String(on));
-    t.setAttribute('aria-label',(on?'取消收藏':'收藏')+(c?c.name:''));
-    return;
-  }
+  if(t.dataset.save){toggleFavorite(t.dataset.save);return;}
   if(t.dataset.md){openMd(t.dataset.md); return;}
   if(t.dataset.open)openDetail(t.dataset.open);
 });
@@ -198,5 +233,5 @@ savedBtn.addEventListener('click',()=>{
 const m=DATA.meta||{};
 $('#builtAt').textContent=m.built_at?`数据快照 ${String(m.built_at).slice(0,10)}`:'';
 $('#footStats').textContent=`${cards.length} 张独立角色图 · ${cards.filter(c=>c.validated).length} 份校验档案`;
-persist();
+showSaved();
 render();

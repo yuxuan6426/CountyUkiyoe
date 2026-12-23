@@ -1,0 +1,15 @@
+# CountyUkiyoe
+
+> A barber blames the previous haircut. Who was behind the scissors last time? Start with a remark in a small shop and follow shared references through 427 illustrated character cards.
+
+- [Repository](https://github.com/yuxuan6426/CountyUkiyoe)
+- [中英文任务指南](https://yuxuan6426.github.io/CountyUkiyoe/guide/)
+- [English guide](https://yuxuan6426.github.io/CountyUkiyoe/guide/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/CountyUkiyoe/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/CountyUkiyoe/agent.json)
+- [Extended context](https://yuxuan6426.github.io/CountyUkiyoe/llms-full.txt)
+
+理发师说，上一位把头发剪坏了。那个人是谁？从小店里的一句闲话出发，翻读 427 张人物卡，循着同一篇作品，看看还有谁在场。
+
+Python 3.10+ · python tools/reuse.py list · python tools/reuse.py show chairs
+只读公开档案，保留原编号与署名。不要识别真人、改编图文或自动访问来源平台。 Read only the public records. Preserve IDs and credits. Do not identify real people, adapt art or text, or fetch external platforms.

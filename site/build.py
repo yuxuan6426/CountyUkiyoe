@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from shutil import copy2
 
@@ -12,6 +13,9 @@ from release_checks import check_vendored, finish_release, prepare_output
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
 GALLERY = ROOT / 'gallery'
+sys.path.insert(0, str(ROOT / 'tools'))
+from characters import publication_index, records
+
 DOUYIN = re.compile(r'https://www\.douyin\.com/video/\d{18,20}')
 SLUG = re.compile(r'\d{4}-[a-z0-9-]+')
 IMAGE = re.compile(r'(?:variants/)?[a-z0-9-]+\.jpg')
@@ -41,10 +45,10 @@ def build(output, platform='wiki'):
     data = read_json(GALLERY / 'index.json')
     public_cards = []
     staged_assets = [SITE / 'assets' / name for name in
-                     ('app.js', 'style.css', 'marked.min.js', 'markdown.js', 'character-entry.js')]
+                     ('app.js', 'style.css', 'marked.min.js', 'markdown.js', 'reader.js', 'character-entry.js')]
     seen = set()
     variant_count = 0
-    for card in data['cards']:
+    for card in records(data['cards']):
         slug = card['slug']
         if not SLUG.fullmatch(slug) or slug in seen:
             raise ValueError(f'Invalid or duplicate character slug: {slug}')
@@ -88,11 +92,17 @@ def build(output, platform='wiki'):
     (output / 'site/character.html').write_text(character, encoding='utf-8')
     wiki = platform == 'wiki'
     site_url = 'https://xian.yuxuan.wiki/' if wiki else PAGES_ROOT + 'CountyUkiyoe/'
+    catalog = publication_index(data['cards'])
+    catalog['pages'] = site_url
+    (output / 'characters.json').write_text(
+        json.dumps(catalog, ensure_ascii=False, separators=(',', ':')) + chr(10),
+        encoding='utf-8', newline=chr(10),
+    )
     guide = (ROOT / 'docs/agent-guide.md').read_text(encoding='utf-8')
     (output / 'agent-guide.md').write_text(guide.replace('https://xian.yuxuan.wiki/', site_url),
                                            encoding='utf-8', newline='\n')
     expected = [path.relative_to(ROOT).as_posix() for path in staged_assets]
-    expected.extend(('site/data.js', 'site/index.html', 'site/character.html', 'agent-guide.md'))
+    expected.extend(('site/data.js', 'site/index.html', 'site/character.html', 'agent-guide.md', 'characters.json'))
     finish_release(output, expected, site_url, wiki=wiki)
     print(f'Built {len(public_cards)} character cards and {variant_count} variant images.')
 

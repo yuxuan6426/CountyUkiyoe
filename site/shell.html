@@ -24,7 +24,9 @@
     <p class="eyebrow">卷一 · 熟人社会的日常切面</p>
     <h1>小城很小，<br>每个人都有<br class="b2">自己的江湖</h1>
     <p class="sub">生意、体面、旧情和日常。</p>
-    <p class="lede">将散落在故事里的县城众生，收进一张张可以翻阅的人物卡。</p>
+    <div class="lede"><p>将散落在故事里的县城众生，收进一张张可以翻阅的人物卡。</p>
+      <a class="reading-route" href="../agent-guide.md">从街边小店开始读 ↗</a>
+    </div>
     <div class="hero-side">
       <div class="seal"><span>县城</span><span>众生</span></div>
       <p>取材于抖音故事的虚构人物叙事<br>原创人物造像</p>
@@ -36,12 +38,13 @@
       <span id="builtAt" class="built-at"></span>
     </div>
     <div class="controls">
-      <div class="field search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索人名、别名或关键词" aria-label="搜索人名、别名或关键词"></div>
+      <div class="field search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="编号、人名、别名或关键词" aria-label="搜索编号、英文代号、人名、别名或关键词"></div>
       <div class="field"><label for="category">人物分类</label><select id="category"><option value="">全部类型</option><option>县城原型</option><option>具名人物</option><option>亲友熟人</option></select></div>
       <div class="field"><label for="view">画像</label><select id="view"><option value="illustrated" selected>已绘制形象</option><option value="all">全部人物</option><option value="pending">待绘制形象</option><option value="validated">已有校验档案</option></select></div>
       <div class="field"><label for="sort">排序</label><select id="sort"><option value="id">档案编号顺序</option><option value="sources">关联故事最多</option><option value="name">姓名拼音</option></select></div>
     </div>
     <div class="status-line"><p id="results" role="status"></p><button id="reset" type="button">重置筛选</button></div>
+    <p id="savedNotice" role="status" hidden>浏览器无法保存收藏，当前页面仍可使用，关闭后新增收藏会丢失。</p>
     <div id="grid" class="grid"></div>
     <p id="empty" hidden></p>
     <button id="more" type="button" class="more">继续翻阅</button>
@@ -77,6 +80,7 @@
 <script src="data.js"></script>
 <script src="assets/marked.min.js"></script>
 <script src="assets/markdown.js"></script>
+<script src="assets/reader.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
